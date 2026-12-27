@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caesar Cipher | Cryptography</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">C<span>.</span></div>
+        <h1>CAESAR CIPHER</h1>
+        <p>Classical Cryptography System</p>
+    </header>
+
+    <main class="card">
+
+        <div class="section-title">
+            <h2>Encryption & Decryption</h2>
+            <p>Masukkan pesan yang ingin kamu proses.</p>
+        </div>
+
+        <form method="POST">
+
+            <label>Metode Kriptografi</label>
+
+            <select name="metode">
+                <option value="enkripsi"
+                {% if metode == 'enkripsi' %}selected{% endif %}>
+                    Enkripsi
+                </option>
+
+                <option value="dekripsi"
+                {% if metode == 'dekripsi' %}selected{% endif %}>
+                    Dekripsi
+                </option>
+            </select>
+
+            <label>Pesan (Plaintext / Ciphertext)</label>
+
+            <textarea name="pesan"
+            placeholder="Masukkan pesan di sini..."
+            required>{{ pesan }}</textarea>
+
+            <label>Kunci Pergeseran (Key)</label>
+
+            <input type="number" name="key"
+            value="{{ key }}" required>
+
+            <button type="submit">
+                PROSES SEKARANG
+            </button>
+
+        </form>
+
+        {% if hasil %}
+        <div class="result">
+
+            <div class="result-header">
+                <h3>Hasil Proses</h3>
+                <span>SUCCESS</span>
+            </div>
+
+            <div class="output">{{ hasil }}</div>
+
+            <button type="button" class="copy-btn"
+            onclick="copyResult()">
+                SALIN HASIL
+            </button>
+
+        </div>
+        {% endif %}
+
+    </main>
+
+    <div class="information">
+        <h3>Bagaimana cara kerja Caesar Cipher?</h3>
+
+        <p>
+            Caesar Cipher merupakan metode substitusi yang
+            menggeser setiap huruf alfabet berdasarkan nilai
+            kunci yang ditentukan.
+        </p>
+
+        <div class="formula">
+            <div>Enkripsi: C = (P + K) mod 26</div>
+            <div>Dekripsi: P = (C - K) mod 26</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>CAESAR CIPHER SYSTEM &copy; 2026</p>
+        <p>Python Flask | Classical Cryptography</p>
+        <p>Just For Education Purpose</p>
+    </footer>
+
+</div>
+
+<script>
+function copyResult() {
+    const hasil = document.querySelector(".output").innerText;
+
+    navigator.clipboard.writeText(hasil)
+        .then(() => alert("Hasil berhasil disalin!"))
+        .catch(() => alert("Gagal menyalin hasil."));
+}
+</script>
+
+</body>
+</html>
